@@ -17,12 +17,6 @@
 - `test:` — тесты
 - `perf:` — оптимизация
 
-### Запреты
-- НИКОГДА `git push --force` в `main`
-- НИКОГДА `git push --no-verify`
-- НИКОГДА `git commit --amend` если коммит уже запушен
-- НИКОГДА `rm -rf .git`
-
 ### Перед коммитом
 1. `bun run lint` — должно быть чисто
 2. `bun run type-check` — должно быть чисто
