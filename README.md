@@ -1,9 +1,15 @@
 # Edu — инженерная wiki-шпаргалка
 
-[`edu.ninitux.com`](https://edu.ninitux.com) — wiki-шпаргалка для инженеров Middle+. Аналогии → концепции → код → квиз.
-Часть экосистемы [ninitux.com](https://ninitux.com).
+Wiki-шпаргалка для инженеров Middle+. Аналогии → концепции → код → квиз.
+Часть экосистемы [ninitux.com](https://ninitux.com). Готово 8 тем DevOps (Ansible & Docker, Terraform, Kubernetes, Сети, TLS, PostgreSQL, MongoDB, ELK).
 
-> **Статус**: MVP в проде. 8 тем DevOps (Ansible & Docker, Terraform, Kubernetes, Сети, TLS, PostgreSQL, MongoDB, ELK).
+> **Статус на 2026-12-02: публичный сайт не опубликован.** Домен `edu.ninitux.com`
+> сейчас не обслуживается: в ingress Caddy (CT 210) маршрута для него нет, контейнер
+> `edu` на прежнем бэкенде `192.168.0.207` не запущен и его образа нет, HTTPS
+> завершается ошибкой TLS. Исходники и контент сохранены в этом репозитории и в
+> `/home/user/edu` на `192.168.0.207`. Разделы «Деплой» и `docs/DEPLOYMENT.md`
+> описывают прежнюю схему (`wb-nginx` + certbot на `.207`) и не являются
+> действующей инфраструктурой.
 
 ## Стек
 
@@ -14,8 +20,8 @@
 - Shiki — двухтемная подсветка (github-light-default + github-dark-default)
 - `lucide-react` для иконок (stroke-only, 1.75)
 - `next-themes` — dark/light с `data-theme` атрибутом, dark = default
-- Docker (multi-stage, standalone output) за `wb-nginx` на 192.168.0.207
-- Let's Encrypt cert auto-renewable
+- Docker (multi-stage, standalone output); в прежней схеме — за `wb-nginx` на 192.168.0.207 (снята)
+- Let's Encrypt cert (в прежней схеме, auto-renewable)
 
 ## Запуск локально
 
@@ -80,10 +86,13 @@ docs/                          — методология, дизайн-токе
 
 ## Деплой
 
-См. [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md). Текущая инфра:
+См. [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md). Прежняя схема (историческая, сейчас не действует — см. статус выше):
 - Docker container на 192.168.0.207, порт 127.0.0.1:18900
 - `wb-nginx` (host network) с TLS-терминацией для `edu.ninitux.com`
 - Отдельный Let's Encrypt cert: `/etc/letsencrypt/live/edu.ninitux.com/`
+
+Публичный ingress домена `ninitux.com` теперь Caddy в CT 210 (`pve-ninitux3`);
+для повторной публикации нужен новый site block и запущенный бэкенд.
 
 Regular deploy:
 ```bash
